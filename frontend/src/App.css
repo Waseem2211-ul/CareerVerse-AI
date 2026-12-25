@@ -194,6 +194,12 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 }
 .reset { margin-top: 28px; color: var(--muted); font-size: .88rem }
 
 /* Mentor */
+.study-guides { margin-top: 18px }
+.study-guides article { border-top: 1px solid var(--line); padding: 17px 0 }
+.study-guides article:last-child { padding-bottom: 0 }
+.study-guides h3 { color: var(--accent); font-size: 1.07rem; margin-bottom: 7px }
+.study-guides strong { color: var(--text) }
+.study-guides p + p { margin-top: 5px }
 body:has(dialog[open]) { overflow: hidden }
 .mentor { background: #111120; color: var(--text); width: min(94%,600px); max-width: none; max-height: 92dvh; padding: 26px; border: 1px solid #433857; border-radius: 22px }
 .mentor::backdrop { background: #04040bd9; backdrop-filter: blur(6px) }

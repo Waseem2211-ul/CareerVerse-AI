@@ -14,3 +14,8 @@ export async function askMentor(message, context, chat, signal) {
   if (typeof data.reply !== 'string' || !data.reply.trim()) throw new Error('No answer received. Please retry.')
   return data.reply
 }
+
+export async function mentorAvailable(signal) {
+  const response = await fetch(base + '/api/health', { signal, cache: 'no-store' })
+  return response.ok && (await response.json()).mentorConfigured === true
+}

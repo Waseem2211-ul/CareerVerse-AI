@@ -60,7 +60,7 @@ export default function RoleDetails({ role, profile, ask, choose, goal, alternat
     <div className="actions">
       <button className="btn primary" onClick={() => choose(role)}>{active ? 'Open my plan' : 'Make this my goal'} <ArrowRight /></button>
       <Link className="btn" to={'/compare?left=' + role.id + (alternate ? '&right=' + alternate.id : '')}><GitCompareArrows /> Compare</Link>
-      <button className="text-link" onClick={() => ask(role)}><Sparkles /> Ask mentor</button>
+      <button className="text-link" onClick={() => ask(role)}><Sparkles /> Open guide</button>
     </div>
     <details><summary>Suggested courses and topics</summary><ul>{role.courses.map(c => <li key={c}>{c}</li>)}</ul></details>
     <Education role={role} />

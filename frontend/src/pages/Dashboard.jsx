@@ -31,7 +31,7 @@ export default function Dashboard({ goal, progress, profile, ask, clear, toggleT
           <h3>{count === tasks.length ? 'Plan complete!' : Math.round(count / tasks.length * 100) + '% complete'}</h3>
           <progress max={tasks.length} value={count} aria-label="Plan progress" />
           <p aria-live="polite">{count} of {tasks.length} tasks done</p>
-          <button className="btn" onClick={() => ask(goal)}><Sparkles /> Ask mentor</button>
+          <button className="btn" onClick={() => ask(goal)}><Sparkles /> Open guide</button>
         </div>
         <Link to="/explore" className="text-link">Change career goal <ArrowUpRight /></Link>
         <small>Progress is kept separately for each career in this browser.</small>

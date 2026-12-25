@@ -13,7 +13,7 @@ export default function Home({ matches, goal, ask }) {
         <div className="hero-copy">
           <div className="eyebrow"><Sparkles size={16} /> Career guidance for students</div>
           <h1>Discover your<br /><span>career path.</span></h1>
-          <p>Find tech careers that fit your skills and interests. Get a personal roadmap and guidance from your AI mentor.</p>
+          <p>Find tech careers that fit your skills and interests. Build a personal roadmap and practise with a project you can put in your portfolio.</p>
           <div className="actions">
             <Link className="btn primary" to={goal ? '/dashboard' : '/form'}>
               {goal ? 'Continue my plan' : 'Start assessment'} <ArrowRight />
@@ -40,7 +40,7 @@ export default function Home({ matches, goal, ask }) {
       <div className="three">
         <article><SlidersHorizontal /><h3>Share your interests</h3><p>Choose topics you like and the skills you’ve already tried. You can start with no experience.</p><Link to="/form" className="text-link">Build my profile <ArrowRight /></Link></article>
         <article><Map /><h3>Choose a path</h3><p>See how your matches are scored. Compare two roles and pick a project that fits your week.</p><Link to="/compare" className="text-link">Compare careers <ArrowRight /></Link></article>
-        <article><MessagesSquare /><h3>Get unstuck</h3><p>Bring a question to the mentor or use a built-in guide to plan your next study session.</p><button className="text-link" onClick={() => ask()}>Ask the mentor <ArrowRight /></button></article>
+        <article><MessagesSquare /><h3>Get unstuck</h3><p>Use a built-in guide to pick a project, plan your week or tackle your next skill.</p><button className="text-link" onClick={() => ask()}>Open career guide <ArrowRight /></button></article>
       </div>
     </section>
   </>

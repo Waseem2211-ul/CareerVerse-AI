@@ -1,5 +1,7 @@
 # CareerVerse AI
 
+[Open CareerVerse AI](https://careerverse-ai-4e7w.onrender.com) · The public demo uses the built-in study guides and runs independently of OpenRouter.
+
 ![A student looking out across a mountain valley towards a ringed planet](frontend/public/horizon.webp)
 
 CareerVerse helps students choose a tech career and turn it into a portfolio project. Compare 24 roles, see which skills you already have, and follow a practice plan that fits your week.
@@ -17,7 +19,7 @@ npm start
 
 Open [localhost on port 5000](http://localhost:5000). Setup installs both lockfiles and builds the frontend. Restart the server after rebuilding or editing server variables.
 
-The assessment, role comparison, dashboard, PDF export and quick guides work without an API key. To enable live chat, copy `backend/.env.example` to `backend/.env` and set `OPENROUTER_API_KEY` on the server. Set `OPENROUTER_MODEL` to a model available to your account. The default is `openai/gpt-4o-mini`. Provider charges and limits may apply. Keep keys out of Git and all Vite variables.
+The assessment, role comparison, dashboard, PDF export and quick guides work without an API key. The career guide displays the available exercises directly when live chat is off. To enable live chat, copy `backend/.env.example` to `backend/.env` and set `OPENROUTER_API_KEY` on the server. Set `OPENROUTER_MODEL` to a model available to your account. The default is `openai/gpt-4o-mini`. Provider charges and limits may apply. Keep keys out of Git and all Vite variables.
 
 ## Try it
 

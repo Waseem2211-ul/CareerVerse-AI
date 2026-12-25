@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { Sparkles, Send, X } from 'lucide-react'
-import { askMentor } from '../api/careerApi'
+import { askMentor, mentorAvailable } from '../api/careerApi'
 import { generateRoadmap } from '../utils/roadmap'
 
 function guideFor(role, profile, task, first) {
   if (!role) return {
     'Find a path': 'Pick a task you enjoy, such as designing a screen or interpreting a chart. Search **Explore careers** for a matching skill, then compare two roles.',
+    'Choose a project': 'Start with a problem you know. Try a **course finder** if you like web development, a **transport dashboard** if you like data, or a **study assistant** if you like AI. Open a career and choose it as your goal for a checklist.',
     'Plan my week': 'Spend one session comparing two careers. Pick a sample project, try a small part of it on another day, then write down which parts you enjoyed.',
   }
   if (!task) return {
@@ -27,6 +28,7 @@ export default function AIChat({ role, profile, completed = [], onClose }) {
   const dialog = useRef(null)
   const log = useRef(null)
   const request = useRef(null)
+  const [live, setLive] = useState(false)
   const [chat, setChat] = useState([])
   const [draft, setDraft] = useState('')
   const [loading, setLoading] = useState(false)
@@ -40,7 +42,13 @@ export default function AIChat({ role, profile, completed = [], onClose }) {
   useEffect(() => {
     const node = dialog.current
     node.showModal()
+    // The local guides work immediately, including when the API is offline.
+    const health = new AbortController()
+    mentorAvailable(health.signal).then(available => {
+      if (!health.signal.aborted) setLive(available)
+    }).catch(() => {})
     return () => {
+      health.abort()
       request.current?.abort()
       node.close()
     }
@@ -50,7 +58,7 @@ export default function AIChat({ role, profile, completed = [], onClose }) {
   async function send(e) {
     e.preventDefault()
     const message = draft.trim()
-    if (!message || loading) return
+    if (!live || !message || loading) return
     setLoading(true)
     setError('')
     const controller = new AbortController()
@@ -79,11 +87,11 @@ export default function AIChat({ role, profile, completed = [], onClose }) {
 
   return <dialog ref={dialog} aria-labelledby="mentor-title" onCancel={onClose} className="mentor">
     <div className="row">
-      <div className="inline"><Sparkles /><h2 id="mentor-title">AI Mentor</h2></div>
+      <div className="inline"><Sparkles /><h2 id="mentor-title">{live ? 'AI Mentor' : 'Career guide'}</h2></div>
       <button className="icon" aria-label="Close mentor" onClick={onClose}><X /></button>
     </div>
     <p>{role?.title || 'Career exploration'}</p>
-    <div className="chat-log" ref={log} role="log">
+    <div className="chat-log" ref={log} role="log" hidden={!live}>
       {!chat.length && <p>What would you like to work on? Ask about a skill, a portfolio project or an interview.</p>}
       {chat.map((item,i) => <div key={i} className={'bubble ' + item.role}>
         <small>{item.local ? 'Quick guide · offline' : item.role === 'user' ? 'You' : 'AI Mentor'}</small>
@@ -96,6 +104,13 @@ export default function AIChat({ role, profile, completed = [], onClose }) {
       {loading && <small>Waiting for the mentor…</small>}
       {error && <p role="alert">{error}</p>}
     </div>
+    {!live && <section className="study-guides" aria-label="Study guides">
+      {Object.entries(guides).map(([title, content]) => <article key={title}>
+        <h3>{title}</h3>
+        <ReactMarkdown>{content}</ReactMarkdown>
+      </article>)}
+    </section>}
+    {live && <>
     <small>Quick guides · work without AI</small>
     <div className="tags pick">
       {Object.entries(guides).map(([title, content]) => <button key={title} disabled={loading} onClick={() => {
@@ -109,5 +124,6 @@ export default function AIChat({ role, profile, completed = [], onClose }) {
       <button className="btn primary" aria-label="Send question" disabled={!draft.trim() || loading}><Send /></button>
     </form>
     <small>Sending shares recent messages and study context with OpenRouter. Leave out personal details. Closing clears this chat.</small>
+    </>}
   </dialog>
 }

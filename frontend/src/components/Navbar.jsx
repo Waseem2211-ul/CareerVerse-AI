@@ -16,7 +16,7 @@ export default function Navbar({ onAsk }) {
         <NavLink to="/dashboard">My dashboard</NavLink>
       </nav>
       <button className="mentor-button" onClick={() => { setOpen(false); onAsk() }}>
-        <Sparkles size={17} /> AI Mentor
+        <Sparkles size={17} /> Career guide
       </button>
       <button className="menu icon" aria-controls="nav" aria-expanded={open} aria-label="Navigation menu" onClick={() => setOpen(!open)}>
         {open ? <X /> : <Menu />}
